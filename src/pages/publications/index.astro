@@ -14,11 +14,13 @@ const publications = sortPublications(allPublications).reverse();
 // All unique categories across all publications, sorted alphabetically
 const allCategories = [...new Set(publications.flatMap((p) => p.data.categories))].sort();
 
-const minYear = publications[publications.length - 1].data.date.getFullYear();
-const maxYear = publications[0].data.date.getFullYear();
+// Publication dates are date-only, which parse as UTC midnight, so all
+// date math and formatting here uses UTC to match.
+const minYear = publications[publications.length - 1].data.date.getUTCFullYear();
+const maxYear = publications[0].data.date.getUTCFullYear();
 // Timestamps for continuous date-range slider
-const minTs = new Date(minYear, 0, 1).getTime();
-const maxTs = new Date(maxYear, 11, 31, 23, 59, 59).getTime();
+const minTs = Date.UTC(minYear, 0, 1);
+const maxTs = Date.UTC(maxYear, 11, 31, 23, 59, 59);
 const tsRange = maxTs - minTs;
 // Year tick marks at Jan 1 of each year
 const yearMarks = Array.from({ length: maxYear - minYear + 1 }, (_, i) => minYear + i);
@@ -88,9 +90,9 @@ const pubData = JSON.stringify(
         <div class="flex items-center mb-1">
           <div class="flex-1"></div>
           <span class="text-sm text-gray-600 text-center">
-            <span x-text="new Date(tsFrom).toLocaleDateString('en-US', {month: 'short', year: 'numeric'})"></span>
+            <span x-text="new Date(tsFrom).toLocaleDateString('en-US', {month: 'short', year: 'numeric', timeZone: 'UTC'})"></span>
             <span class="text-gray-400 mx-1">—</span>
-            <span x-text="new Date(tsTo).toLocaleDateString('en-US', {month: 'short', year: 'numeric'})"></span>
+            <span x-text="new Date(tsTo).toLocaleDateString('en-US', {month: 'short', year: 'numeric', timeZone: 'UTC'})"></span>
           </span>
           <div class="flex-1 flex justify-end">
             <button
@@ -136,7 +138,7 @@ const pubData = JSON.stringify(
         <!-- Year tick marks at Jan 1 of each year -->
         <div class="relative -mt-2" style="height: 28px; overflow: visible">
           {yearMarks.map((year) => {
-            const ts = new Date(year, 0, 1).getTime();
+            const ts = Date.UTC(year, 0, 1);
             const pct = ((ts - minTs) / tsRange * 100).toFixed(2);
             const displayClass =
               year % 10 === 0 ? "flex" :                        // div by 10: always
@@ -200,6 +202,7 @@ const pubData = JSON.stringify(
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
+                    timeZone: 'UTC',
                   })}
                 </p>
                 <h2 class={`${h3} leading-snug`}>
