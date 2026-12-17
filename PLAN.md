@@ -62,4 +62,4 @@ generators) they can carry into early careers.
 
 ## Notes
 
-- GitHub Pages is fully static — Formspree handles the contact form backend. If the team ever moves to Netlify, Netlify Forms would eliminate the third-party dependency.
+- GitHub Pages is fully static — the contact form posts to the Intentional Innovation Foundation's Cloudflare Worker (in the iifound.org repo), which checks Cloudflare Turnstile and emails the message through the foundation's Apps Script mail relay.
