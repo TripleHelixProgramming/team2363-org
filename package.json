@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.2",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@iconify-json/lucide": "^1.2.111",
     "@iconify-json/simple-icons": "^1.2.86",
-    "astro": "^7.3.8",
+    "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "tailwindcss": "^3.4.17"
   },
@@ -22,5 +22,8 @@
     "autoprefixer": "^10.6.1",
     "prettier": "^3.4.2",
     "prettier-plugin-astro": "^0.14.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
