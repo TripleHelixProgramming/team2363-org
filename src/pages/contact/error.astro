@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import { link, h1 } from "../../utils/classes";
+
+const contactEmail = "contact@team2363.org";
+---
+
+<Base
+  title="Message not sent"
+  description="Your message to Triple Helix Robotics was not sent."
+  noindex
+>
+  <Nav />
+
+  <main class="max-w-3xl mx-auto px-4 py-16 space-y-4">
+    <h1 class={`${h1} mb-8`}>Your message wasn't sent</h1>
+    <p class="text-gray-600">
+      Something went wrong, or the spam check couldn't confirm the message came
+      from a person. Use your browser's Back button to return to the form. Your
+      message may still be there to send again.
+    </p>
+    <p class="text-gray-600">
+      You can also email us at <a href={`mailto:${contactEmail}`} class={link}
+        >{contactEmail}</a
+      >.
+    </p>
+  </main>
+
+  <Footer />
+</Base>

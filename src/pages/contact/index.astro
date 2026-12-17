@@ -8,12 +8,29 @@ import handbookCover from "./ZCZ_0587-Enhanced-NR-scaled.jpg";
 import { card, btnSm, link, icon, h1 } from "../../utils/classes";
 
 const contactEmail = "contact@team2363.org";
+
+// The message form posts to the Intentional Innovation Foundation's Cloudflare
+// Worker (source in the iifound.org repo, worker/). The Worker checks the
+// Turnstile token and the hidden _gotcha field, emails the message through the
+// foundation's Apps Script mail relay to the address in the script property
+// RECIPIENT_contact_team2363.org, and redirects to /contact/thanks/ or
+// /contact/error/ on this site.
+const contactFormAction =
+  "https://iifound-store.iifound.workers.dev/api/contact";
+// Public site key of the Turnstile widget, which lists team2363.org as a hostname.
+const turnstileSiteKey = "0x4AAAAAAG0hwWJTCjqxCz1S";
 ---
 
 <Base
   title="Contact — Triple Helix Robotics"
   description="Get in touch with Triple Helix Robotics, join the team, or sign up for updates."
 >
+  <script
+    slot="head"
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+    is:inline></script>
   <Nav />
 
   <main class="max-w-5xl mx-auto px-4 py-16">
@@ -29,11 +46,19 @@ const contactEmail = "contact@team2363.org";
           <Icon name="lucide:mail" class={icon} aria-hidden="true" />
           <h2 class="font-bold text-purple">Send us a message</h2>
         </div>
-        <form
-          action="https://formspree.io/f/mvznwnng"
-          method="POST"
-          class="space-y-4"
-        >
+        <form action={contactFormAction} method="POST" class="space-y-4">
+          <input type="hidden" name="page" value={Astro.url.pathname} />
+          <!-- A trap for bots: people never see this field, so a filled one marks the post as spam. -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px">
+            <label for="gotcha">Leave this empty</label>
+            <input
+              type="text"
+              id="gotcha"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
           <div>
             <label
               for="name"
@@ -98,6 +123,13 @@ const contactEmail = "contact@team2363.org";
               required
               class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple"
             ></textarea>
+          </div>
+          <!-- Turnstile adds its token to the form as cf-turnstile-response. -->
+          <div
+            class="cf-turnstile"
+            data-sitekey={turnstileSiteKey}
+            data-appearance="interaction-only"
+          >
           </div>
           <button type="submit" class={btnSm}> Send message </button>
         </form>
